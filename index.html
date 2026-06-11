@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ken Sharon — Writer. Filmmaker. Storyteller.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --card: #111111;
+      --card2: #161616;
+      --red: #c0392b;
+      --red-dim: #7a1f16;
+      --gold: #8a7340;
+      --text: #e8e0d0;
+      --muted: #7a7060;
+      --border: #2a2520;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center bottom, rgba(192,57,43,0.18) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 12vw, 8rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-name span {
+      display: inline-block;
+      color: var(--red);
+    }
+
+    .hero-tagline {
+      margin-top: 1.5rem;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.9s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.2s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--text);
+    }
+
+    .btn-primary:hover { background: #a93226; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--muted); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--red);
+      margin-bottom: 3rem;
+    }
+
+    /* BOOKS */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .book-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red-dim);
+    }
+
+    .book-cover {
+      width: 100%; aspect-ratio: 2/3;
+      object-fit: cover;
+      display: block;
+      background: var(--card2);
+    }
+
+    .book-cover-placeholder {
+      width: 100%; aspect-ratio: 2/3;
+      background: linear-gradient(135deg, #1a1510 0%, #0d0a08 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .book-cover-placeholder span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .book-info {
+      padding: 1.2rem;
+    }
+
+    .book-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .book-genre {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .book-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .book-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .book-link:hover { color: var(--text); }
+
+    /* FILM */
+    .film-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .film-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      transition: border-color 0.25s;
+    }
+
+    .film-card:hover { border-color: var(--red-dim); }
+
+    .film-type {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .film-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .film-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .film-bracket {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* BLOG */
+    .blog-grid {
+      display: grid;
+      gap: 0;
+    }
+
+    .post-card {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-start: start;
+      transition: background 0.2s;
+    }
+
+    .post-card:last-child { border-bottom: 1px solid var(--border); }
+
+    .post-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .post-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .post-excerpt {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .post-date {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      padding-top: 0.3rem;
+    }
+
+    /* COMMENTS */
+    .comments-section {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .comments-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+    }
+
+    .comment {
+      border-top: 1px solid var(--border);
+      padding: 1.2rem 0;
+    }
+
+    .comment-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .comment-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .comment-form {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    .comment-form input:focus,
+    .comment-form textarea:focus { border-color: var(--red-dim); }
+
+    .comment-form textarea { min-height: 100px; }
+
+    /* ABOUT */
+    #about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .about-text strong { color: var(--text); }
+
+    .credentials {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .credentials li {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .credentials li::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .about-expertise h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    .expertise-item {
+      padding: 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 0.8rem;
+    }
+
+    .expertise-item h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .expertise-item p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    #contact-section {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-links a:hover { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--border);
+      border-top: 1px solid var(--border);
+    }
+
+    /* FULL SCREEN SECTION WRAPPERS */
+    .full-section {
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+
+      #about-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .post-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-glow { width: 300px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">KEN SHARON</a>
+    <ul class="nav-links">
+      <li><a href="#books">Books</a></li>
+      <li><a href="#film">Film</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-glow"></div>
+    <p class="hero-eyebrow">Writer · Filmmaker · Storyteller</p>
+    <h1 class="hero-name">KEN<br/><span>SHARON</span></h1>
+    <p class="hero-tagline">Crafting worlds between the page and the screen.</p>
+    <div class="hero-cta">
+      <a href="#books" class="btn btn-primary">Read My Work</a>
+      <a href="#about" class="btn btn-outline">About Me</a>
+    </div>
+  </div>
+
+  <!-- BOOKS -->
+  <div class="full-section" id="books">
+    <section>
+      <p class="section-label">Writing</p>
+      <h2 class="section-title">Books</h2>
+      <div class="section-divider"></div>
+
+      <div class="books-grid">
+
+        <!-- BOOK 1: Arith Lesley -->
+        <div class="book-card">
+          <!--
+            TO ADD YOUR COVER:
+            Replace the <div class="book-cover-placeholder"> block below with:
+            <img src="your-cover-filename.jpg" class="book-cover" alt="Arith Lesley Cover" />
+          -->
+          <div class="book-cover-placeholder">
+            <span>Cover Art</span>
+          </div>
+          <div class="book-info">
+            <p class="book-genre">Supernatural Fantasy</p>
+            <h3 class="book-title">Arith Lesley</h3>
+            <p class="book-desc">A normal school kid becomes the protector of a mythical book. Angels die fighting for it. Demons want it destroyed. And Arith is caught in the middle of a war older than humanity.</p>
+            <a href="#" class="book-link">Read on Webnovel →</a>
+          </div>
+        </div>
+
+        <!-- ADD MORE BOOKS: Copy the block above and paste here -->
+
+      </div>
+
+      <!-- COMMENTS FOR BOOKS -->
+      <div class="comments-section" style="margin-top:3rem;">
+        <p class="comments-title">Comments</p>
+
+        <!-- EXISTING COMMENTS: Copy this block to add more -->
+        <div class="comment">
+          <p class="comment-meta">Reader · June 2025</p>
+          <p class="comment-body">The world-building in Volume 1 is something else. Diana's death hit different.</p>
+        </div>
+        <!-- END COMMENT -->
+
+        <div class="comment-form">
+          <input type="text" placeholder="Your name" id="books-name" />
+          <textarea placeholder="Leave a comment..." id="books-comment"></textarea>
+          <button class="btn btn-primary" style="align-self:flex-start;" onclick="submitComment('books')">Post Comment</button>
+        </div>
+        <div id="books-comments-output"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- FILM -->
+  <div class="full-section" id="film">
+    <section>
+      <p class="section-label">Videography & Film</p>
+      <h2 class="section-title">Short Films</h2>
+      <div class="section-divider"></div>
+
+      <div class="film-grid">
+
+        <div class="film-card">
+          <p class="film-type">Short Film · Psychological Thriller</p>
+          <h3 class="film-title"><span class="film-bracket">[</span>drift<span class="film-bracket">]</span></h3>
+          <p class="film-desc">A breakup unravels into obsession. Anu watches. Follows. Disappears into the background of a life that is no longer his. A film about what we do when we refuse to let go.</p>
+        </div>
+
+        <!-- ADD MORE FILMS: Copy the block above and paste here -->
+
+        <!-- PLACEHOLDER for future work -->
+        <div class="film-card" style="border-style: dashed; opacity: 0.4;">
+          <p class="film-type">Coming Soon</p>
+          <h3 class="film-title">Untitled</h3>
+          <p class="film-desc">Next project in development.</p>
+        </div>
+
+      </div>
+
+      <div class="comments-section">
+        <p class="comments-title">Comments</p>
+        <div class="comment-form">
+          <input type="text" placeholder="Your name" id="film-name"/>
+          <textarea placeholder="Leave a comment..." id="film-comment"></textarea>
+          <button class="btn btn-primary" style="align-self:flex-start;" onclick="submitComment('film')">Post Comment</button>
+        </div>
+        <div id="film-comments-output"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- BLOG -->
+  <div class="full-section" id="blog">
+    <section>
+      <p class="section-label">Thoughts & Takes</p>
+      <h2 class="section-title">Blog</h2>
+      <div class="section-divider"></div>
+
+      <div class="blog-grid">
+
+        <!-- POST 1 -->
+        <!-- TO ADD A NEW POST: Copy from here... -->
+        <div class="post-card">
+          <div>
+            <p class="post-tag">Craft</p>
+            <h3 class="post-title">Why Flashbacks Are a Crutch Most Writers Haven't Earned</h3>
+            <p class="post-excerpt">If you need a flashback to explain why your character acts the way they do, your present-day scenes aren't working hard enough. Backstory is behavior.</p>
+          </div>
+          <p class="post-date">Jun 2025</p>
+        </div>
+        <!-- ...to here -->
+
+        <!-- POST 2 -->
+        <div class="post-card">
+          <div>
+            <p class="post-tag">Film</p>
+            <h3 class="post-title">Shooting Short Films With No Budget in Nigeria: What Actually Works</h3>
+            <p class="post-excerpt">Location scouting with zero naira, natural light as your DP, and why your cast's commitment is worth more than any equipment rental.</p>
+          </div>
+          <p class="post-date">May 2025</p>
+        </div>
+
+        <!-- POST 3 -->
+        <div class="post-card">
+          <div>
+            <p class="post-tag">Take</p>
+            <h3 class="post-title">The Problem With How Nollywood Writes Villains</h3>
+            <p class="post-excerpt">Evil for evil's sake is lazy. The most terrifying antagonists believe they are completely justified. Here's why that matters for Nigerian storytelling.</p>
+          </div>
+          <p class="post-date">Apr 2025</p>
+        </div>
+
+      </div>
+
+      <div class="comments-section">
+        <p class="comments-title">Comments</p>
+        <div class="comment-form">
+          <input type="text" placeholder="Your name" id="blog-name"/>
+          <textarea placeholder="Leave a comment..." id="blog-comment"></textarea>
+          <button class="btn btn-primary" style="align-self:flex-start;" onclick="submitComment('blog')">Post Comment</button>
+        </div>
+        <div id="blog-comments-output"></div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="full-section" id="about">
+    <section>
+      <p class="section-label">The Person</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-divider"></div>
+
+      <div id="about-section">
+        <div class="about-text">
+          <p>I'm <strong>Ken Sharon</strong> — a writer, shooter, and editor based in <strong>Ile-Ife, Nigeria</strong>. My work lives at the intersection of story and image: the novels I write and the films I make come from the same obsession — understanding why people do what they do, and making that legible on a page or a screen.</p>
+          <p>I write under the name Ken Sharon. My debut supernatural fantasy series <strong>Arith Lesley</strong> is published on Webnovel. My short film <strong>[drift]</strong> is currently in production.</p>
+          <p>I'm also a History & International Relations student at <strong>Obafemi Awolowo University</strong> — which, it turns out, is great training for building fictional worlds.</p>
+
+          <ul class="credentials">
+            <li>Netflix-credited filmmaker</li>
+            <li>Writer & Director — [drift] (2025)</li>
+            <li>Author — Arith Lesley (Webnovel)</li>
+            <li>OAU, History & International Relations</li>
+          </ul>
+        </div>
+
+        <div class="about-expertise">
+          <h3>Expertise</h3>
+
+          <div class="expertise-item">
+            <h4>Screenwriting</h4>
+            <p>Feature, short film, psychological thriller. From concept to formatted draft.</p>
+          </div>
+
+          <div class="expertise-item">
+            <h4>Fiction Writing</h4>
+            <p>Supernatural fantasy, world-building, long-form serialized narrative.</p>
+          </div>
+
+          <div class="expertise-item">
+            <h4>Videography & Editing</h4>
+            <p>Shooting, color, cut. From single-cam setups to multi-scene short productions.</p>
+          </div>
+
+          <div class="expertise-item">
+            <h4>Visual Identity</h4>
+            <p>Logo design, vector recreation, brand assets. Available on Fiverr.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="full-section" id="contact">
+    <section id="contact-section">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-divider" style="margin: 0 auto 1.5rem;"></div>
+      <p style="font-size:0.88rem; color:var(--muted); max-width:500px; margin: 0 auto;">
+        For collaborations, commissions, or any conversation worth having — reach out.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com">Email</a>
+        <a href="#" target="_blank">Webnovel</a>
+        <a href="#" target="_blank">Twitter / X</a>
+        <a href="#" target="_blank">Instagram</a>
+        <a href="#" target="_blank">Fiverr</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 Ken Sharon. All rights reserved.
+  </footer>
+
+  <script>
+    // ---- COMMENT SYSTEM ----
+    // Comments are saved in localStorage so they persist across visits on the same browser.
+    // To truly persist for all visitors, you'll need a backend (Supabase, Firebase, etc.)
+
+    function loadComments(section) {
+      const stored = localStorage.getItem(`comments-${section}`);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveComment(section, name, body) {
+      const comments = loadComments(section);
+      const date = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+      comments.push({ name, body, date });
+      localStorage.setItem(`comments-${section}`, JSON.stringify(comments));
+    }
+
+    function renderComments(section) {
+      const comments = loadComments(section);
+      const output = document.getElementById(`${section}-comments-output`);
+      if (!output) return;
+      output.innerHTML = comments.map(c => `
+        <div class="comment">
+          <p class="comment-meta">${c.name} · ${c.date}</p>
+          <p class="comment-body">${c.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitComment(section) {
+      const name = document.getElementById(`${section}-name`).value.trim();
+      const body = document.getElementById(`${section}-comment`).value.trim();
+      if (!name || !body) return;
+      saveComment(section, name, body);
+      renderComments(section);
+      document.getElementById(`${section}-name`).value = '';
+      document.getElementById(`${section}-comment`).value = '';
+    }
+
+    // Render saved comments on load
+    ['books', 'film', 'blog'].forEach(renderComments);
+
+    // ---- SCROLL REVEAL ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.book-card, .film-card, .post-card, .expertise-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
